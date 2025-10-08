@@ -5,11 +5,14 @@ import Note from "./Note";
 import CreateArea from "./CreateArea";
 
 function App() {
+    const [notes, setNotes] = React.useState([]);
   return (
     <div>
       <Header />
-      <CreateArea />
-      <Note key={1} title="Note title" content="Note content" />
+      <CreateArea notes={notes} setNotes={setNotes} />
+      {notes.map((note, index) => {
+        return (<Note key={index} title={note.title} content={note.content} />);
+      })}
       <Footer />
     </div>
   );
