@@ -5,13 +5,32 @@ import Note from "./Note";
 import CreateArea from "./CreateArea";
 
 function App() {
-    const [notes, setNotes] = React.useState([]);
+  const [notes, setNotes] = React.useState([]);
+
+  function removeNote(index) {
+    setNotes((prevNotes) => {
+      return prevNotes.filter((note, noteIndex) => {
+        return noteIndex !== index;
+      });
+    });
+  }
   return (
     <div>
       <Header />
       <CreateArea notes={notes} setNotes={setNotes} />
       {notes.map((note, index) => {
-        return (<Note key={index} title={note.title} content={note.content} />);
+        if (note.title !== "" && note.content !== "") {
+          return (
+            <Note
+              key={index}
+              title={note.title}
+              content={note.content}
+              delete={() => removeNote(index)}
+            />
+          );
+        } else {
+          return null;
+        }
       })}
       <Footer />
     </div>
@@ -33,4 +52,4 @@ export default App;
 //- Pass a id over to the Note component, pass it back to the App when deleting.
 
 //This is the end result you're aiming for:
-//https://pogqj.csb.app/
+// https://pogqj.csb.app/
